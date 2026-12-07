@@ -14,7 +14,7 @@ fn main() {
 
 fn run() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = env::args().skip(1).collect();
-    if args.as_slice() == ["--help"] || args.as_slice() == ["-h"] {
+    if args.len() == 1 && (args[0] == "--help" || args[0] == "-h") {
         println!(
             "Usage: csv-peek <file.csv|->\n\nProfile CSV columns without loading the whole file into memory."
         );
